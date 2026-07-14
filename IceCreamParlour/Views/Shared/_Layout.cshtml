@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Mr. A's Ice-Cream Parlour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- Top utility bar -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <span class="topbar-item">📍 Welcome to Mr. A's Ice-Cream Parlour</span>
+            <div class="topbar-right">
+                <span class="topbar-item">Customer Care: +1 234 567 890</span>
+                <span class="topbar-item">info@icecreamparlour.com</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / navigation -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="brand" href="/">
+                <span class="brand-icon">🍦</span>
+                <span class="brand-text">
+                    <span class="brand-name">Mr. A's</span>
+                    <span class="brand-name-script">Ice-Cream Parlour</span>
+                    <span class="brand-tagline">A Scoop of Happiness!</span>
+                </span>
+            </a>
+
+            @{
+                var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+                var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+                Func<string, string, string> navClass = (ctrl, action) =>
+                    string.Equals(currentController, ctrl, StringComparison.OrdinalIgnoreCase)
+                    && (action == "*" || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase))
+                        ? "nav-link active" : "nav-link";
+            }
+            <nav class="main-nav">
+                <a href="/" class="@navClass("Home", "Index")"><span class="nav-icon">🏠</span> Home</a>
+                <a href="/Recipes/Free" class="@navClass("Recipes", "Free")"><span class="nav-icon">📖</span> Free Recipe</a>
+                <a href="/Contact" class="@navClass("Contact", "*")"><span class="nav-icon">📞</span> Contact Us</a>
+                <a href="/Feedback" class="@navClass("Feedback", "*")"><span class="nav-icon">💬</span> Feedback</a>
+                <a href="/Recipes/Add" class="@navClass("Recipes", "Add")"><span class="nav-icon">👨‍🍳</span> Adding Recipe</a>
+                <a href="/Faq" class="@navClass("Faq", "*")"><span class="nav-icon">❓</span> FAQ's</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    if (User.IsInRole("Admin"))
+                    {
+                        <a href="/Admin" class="@navClass("Admin", "*")"><span class="nav-icon">🛠️</span> Admin</a>
+                    }
+                }
+                else
+                {
+                    <a href="/Account/Login" class="@navClass("Account", "Login")"><span class="nav-icon">👤</span> Login</a>
+                    <a href="/Account/Register" class="@navClass("Account", "Register")"><span class="nav-icon">📝</span> Register</a>
+                }
+            </nav>
+
+            <div class="header-actions">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="user-chip">👋 @User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline logout-btn">Logout</button>
+                    </form>
+                }
+                <a href="/Books/Order" class="btn btn-primary order-books-btn"><span class="nav-icon">🛒</span> Order Books</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-perks">
+            <div class="perk"><span class="perk-icon">🛡️</span><div><strong>Secure Payments</strong><br />100% secure payment</div></div>
+            <div class="perk"><span class="perk-icon">🚚</span><div><strong>Fast Delivery</strong><br />Quick and safe delivery</div></div>
+            <div class="perk"><span class="perk-icon">👑</span><div><strong>Best Quality</strong><br />Premium quality products</div></div>
+            <div class="perk"><span class="perk-icon">🎧</span><div><strong>24/7 Support</strong><br />We're here to help</div></div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2024 Mr. A's Ice-Cream Parlour. All Rights Reserved.</span>
+            <span class="footer-links"><a href="/Privacy">Privacy Policy</a> | <a href="/Terms">Terms &amp; Conditions</a></span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

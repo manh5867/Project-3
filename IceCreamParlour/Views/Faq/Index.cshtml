@@ -1,0 +1,24 @@
+@model List<FaqEntry>
+@{
+    ViewData["Title"] = "FAQ's";
+}
+
+@await Html.PartialAsync("_PageBanner", ("Frequently Asked Questions", "Everything you need to know about recipes, orders, and your account."))
+
+<div class="narrow-page">
+    <div class="accordion">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <div class="accordion-item">
+                <input type="checkbox" id="faq@(i)" class="accordion-toggle" @(i == 0 ? "checked" : "") />
+                <label for="faq@(i)" class="accordion-header">
+                    @Model[i].Question
+                    <span class="accordion-icon">+</span>
+                </label>
+                <div class="accordion-content">
+                    <p>@Model[i].Answer</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>

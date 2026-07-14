@@ -1,0 +1,46 @@
+@model List<FeedbackEntry>
+@{
+    ViewData["Title"] = "Feedback";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Feedback</h1>
+        <p>Ratings and comments submitted by customers.</p>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="table-scroll">
+        @if (Model.Count == 0)
+        {
+            <p class="empty-state">No feedback yet.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>From</th><th>Rating</th><th>Comments</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td>@f.FullName<br /><span class="muted">@f.Email</span></td>
+                            <td><span class="badge badge-pink">@f.Rating ★</span></td>
+                            <td style="max-width:320px;">@f.Comments</td>
+                            <td class="muted">@f.CreatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+                            <td>
+                                <form asp-action="DeleteFeedback" asp-route-id="@f.Id" method="post" class="inline-form" onsubmit="return confirm('Delete this feedback?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

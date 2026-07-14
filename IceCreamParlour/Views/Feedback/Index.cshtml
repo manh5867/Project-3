@@ -1,0 +1,51 @@
+@model FeedbackViewModel
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+@await Html.PartialAsync("_PageBanner", ("We'd Love Your Feedback", "Tell us how we're doing — every review helps us serve happier scoops."))
+
+<div class="narrow-page">
+    <div class="form-card">
+        @if (ViewBag.Success == true)
+        {
+            <div class="alert-success">Thank you for your feedback!</div>
+        }
+
+        <form asp-controller="Feedback" asp-action="Index" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FullName">Full name</label>
+                    <input asp-for="FullName" class="form-input" placeholder="Your name" />
+                    <span asp-validation-for="FullName" class="field-error"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email">Email address</label>
+                    <input asp-for="Email" class="form-input" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Your rating</label>
+                <div class="star-rating">
+                    @for (int i = 5; i >= 1; i--)
+                    {
+                        <input type="radio" id="star@(i)" name="Rating" value="@i" @(i == Model.Rating ? "checked" : "") />
+                        <label for="star@(i)">★</label>
+                    }
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Comments">Your comments</label>
+                <textarea asp-for="Comments" class="form-input form-textarea" placeholder="What did you love? What can we improve?"></textarea>
+                <span asp-validation-for="Comments" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Submit Feedback</button>
+        </form>
+    </div>
+</div>

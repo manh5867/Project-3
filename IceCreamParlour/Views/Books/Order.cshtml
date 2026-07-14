@@ -1,0 +1,39 @@
+@model List<RecipeBook>
+@{
+    ViewData["Title"] = "Order Books";
+    var preselected = ViewBag.PreselectedTitle as string;
+}
+
+@await Html.PartialAsync("_PageBanner", ("Order Recipe Books", "Own our full collection and unlock every secret behind the perfect scoop."))
+
+<div class="wide-page">
+
+    @if (TempData["OrderSuccess"] != null)
+    {
+        <div class="alert-success alert-page">@TempData["OrderSuccess"]</div>
+    }
+
+    <div class="books-grid order-books-grid">
+        @foreach (var book in Model)
+        {
+            <div class="book-card">
+                <div class="book-cover @book.ColorClass"></div>
+                <div class="book-info">
+                    <h4>@book.Title</h4>
+                    <p class="book-price">@book.Price.ToString("$0.00")</p>
+
+                    <form asp-controller="Books" asp-action="Order" method="post" class="order-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="title" value="@book.Title" />
+                        <select name="quantity" class="form-input form-input-sm">
+                            <option value="1">Qty: 1</option>
+                            <option value="2">Qty: 2</option>
+                            <option value="3">Qty: 3</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Order Now</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>

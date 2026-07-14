@@ -1,0 +1,49 @@
+@model List<FaqEntry>
+@{
+    ViewData["Title"] = "FAQ Management";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <div>
+        <h1>FAQ</h1>
+        <p>Manage the questions shown on the public FAQ page.</p>
+    </div>
+    <a href="/Admin/FaqCreate" class="btn btn-primary btn-sm" style="width:auto;">+ Add FAQ</a>
+</div>
+
+<div class="admin-card">
+    <div class="table-scroll">
+        @if (Model.Count == 0)
+        {
+            <p class="empty-state">No FAQ items yet.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>Order</th><th>Question</th><th>Answer</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td>@f.SortOrder</td>
+                            <td style="max-width:260px;">@f.Question</td>
+                            <td style="max-width:340px;" class="muted">@f.Answer</td>
+                            <td>
+                                <div class="action-row">
+                                    <a href="/Admin/FaqEdit/@f.Id" class="btn btn-outline btn-xs">Edit</a>
+                                    <form asp-action="FaqDelete" asp-route-id="@f.Id" method="post" class="inline-form" onsubmit="return confirm('Delete this FAQ item?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

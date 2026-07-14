@@ -1,0 +1,62 @@
+@model List<ContactMessage>
+@{
+    ViewData["Title"] = "Contact Messages";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Contact Messages</h1>
+        <p>Messages submitted through the Contact Us form.</p>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="table-scroll">
+        @if (Model.Count == 0)
+        {
+            <p class="empty-state">No messages yet.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>From</th><th>Subject</th><th>Message</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td>@m.FullName<br /><span class="muted">@m.Email</span></td>
+                            <td>@m.Subject</td>
+                            <td style="max-width:300px;">@m.Message</td>
+                            <td>
+                                @if (m.IsRead)
+                                {
+                                    <span class="badge badge-gray">Read</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-yellow">Unread</span>
+                                }
+                            </td>
+                            <td class="muted">@m.CreatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+                            <td>
+                                <div class="action-row">
+                                    <form asp-action="ToggleMessageRead" asp-route-id="@m.Id" method="post" class="inline-form">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline btn-xs">Mark @(m.IsRead ? "Unread" : "Read")</button>
+                                    </form>
+                                    <form asp-action="DeleteMessage" asp-route-id="@m.Id" method="post" class="inline-form" onsubmit="return confirm('Delete this message?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

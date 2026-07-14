@@ -1,0 +1,47 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+@await Html.PartialAsync("_PageBanner", ("Join Us", "Create a free account to unlock the full flavor library and save your orders."))
+
+<div class="narrow-page">
+    <div class="form-card">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert-error">@Html.ValidationSummary(true, null, new { @class = "" })</div>
+        }
+
+        <form asp-controller="Account" asp-action="Register" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label asp-for="FullName">Full name</label>
+                <input asp-for="FullName" class="form-input" placeholder="Jane Doe" />
+                <span asp-validation-for="FullName" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">Email address</label>
+                <input asp-for="Email" class="form-input" placeholder="you@example.com" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" class="form-input" placeholder="At least 6 characters" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword">Confirm password</label>
+                <input asp-for="ConfirmPassword" class="form-input" placeholder="••••••••" />
+                <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+
+            <p class="form-footnote">Already have an account? <a href="/Account/Login" class="link-accent">Login</a></p>
+        </form>
+    </div>
+</div>

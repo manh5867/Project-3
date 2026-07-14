@@ -1,0 +1,147 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="page-grid">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1 class="hero-title">Delicious Ice-Creams</h1>
+                <h2 class="hero-subtitle">Made with Love</h2>
+                <p class="hero-desc">Explore yummy recipes, order our recipe books and become a part of our sweet family!</p>
+                <a href="#flavors" class="btn btn-primary">Explore Now</a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="scoop scoop-mint">🍨</div>
+                <div class="scoop scoop-vanilla">🍦</div>
+                <div class="scoop scoop-strawberry">🍧</div>
+                <div class="scoop scoop-choco">🍫</div>
+                <div class="bowl">🍓</div>
+            </div>
+        </section>
+
+        <!-- Feature strip -->
+        <section class="feature-strip">
+            <div class="feature-card feature-pink">
+                <span class="feature-icon">🍨</span>
+                <div>
+                    <h3>Free Recipes</h3>
+                    <p>Explore free recipes available for everyone.</p>
+                </div>
+            </div>
+            <div class="feature-card feature-green">
+                <span class="feature-icon">👥</span>
+                <div>
+                    <h3>Become a Member</h3>
+                    <p>Register now and get full access to all recipes.</p>
+                </div>
+            </div>
+            <div class="feature-card feature-yellow">
+                <span class="feature-icon">📖</span>
+                <div>
+                    <h3>Order Recipe Books</h3>
+                    <p>Buy our exclusive recipe books online.</p>
+                </div>
+            </div>
+            <div class="feature-card feature-blue">
+                <span class="feature-icon">☁️</span>
+                <div>
+                    <h3>Share Your Recipe</h3>
+                    <p>Submit your recipe and win exciting prizes!</p>
+                </div>
+            </div>
+            <div class="feature-card feature-purple">
+                <span class="feature-icon">🏆</span>
+                <div>
+                    <h3>Top Recipes</h3>
+                    <p>Check out the winning recipes from our users.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Most Famous Flavors -->
+        <section id="flavors" class="flavors-section">
+            <h2 class="section-title"><span class="rule"></span> Most Famous Flavors <span class="section-subtitle">(For Registered Users)</span> <span class="rule"></span></h2>
+
+            <div class="flavors-grid">
+                @foreach (var flavor in Model.Flavors)
+                {
+                    <div class="flavor-card">
+                        <div class="flavor-scoop @flavor.ColorClass"></div>
+                        <h4>@flavor.Name</h4>
+                        <a href="/Account/Login" class="btn btn-primary btn-sm">View Recipe 🔒</a>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <!-- Recipe Books -->
+        <section class="books-section">
+            <h2 class="section-title"><span class="rule"></span> 📖 Our Recipe Books <span class="rule"></span></h2>
+
+            <div class="books-grid">
+                @foreach (var book in Model.RecipeBooks)
+                {
+                    <div class="book-card">
+                        <div class="book-cover @book.ColorClass"></div>
+                        <div class="book-info">
+                            <h4>@book.Title</h4>
+                            <p class="book-price">@book.Price.ToString("$0.00")</p>
+                            <a href="/Books/Order?title=@book.Title" class="btn btn-primary btn-sm">Order Now</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-card">
+            <h3>About Us</h3>
+            <p>Mr. "A" Ice-Cream Parlour is famous for its taste and quality. We serve happiness in every scoop. Our mission is to spread sweetness through our delicious ice-creams and recipes.</p>
+            <a href="/About" class="btn btn-outline">Read More</a>
+        </div>
+
+        <div class="side-card">
+            <h3>Contact Us</h3>
+            <ul class="contact-list">
+                <li>📍 123, Sweet Street, Icecity: 567890</li>
+                <li>📞 +1 234 567 890</li>
+                <li>✉️ info@icecreamparlour.com</li>
+            </ul>
+            <div class="social-row">
+                <a href="#" class="social-btn fb">f</a>
+                <a href="#" class="social-btn ig">◎</a>
+                <a href="#" class="social-btn tw">𝕏</a>
+                <a href="#" class="social-btn yt">▶</a>
+            </div>
+        </div>
+
+        <div class="side-card">
+            <h3>Top Recipes</h3>
+            <ol class="top-recipes-list">
+                @foreach (var recipe in Model.TopRecipes)
+                {
+                    <li>
+                        <span class="rank">@recipe.Rank</span>
+                        <span>
+                            <strong>@recipe.Title</strong><br />
+                            <small>by @recipe.Author</small>
+                        </span>
+                    </li>
+                }
+            </ol>
+            <a href="/Recipes/Top" class="btn btn-outline">View All Top Recipes</a>
+        </div>
+
+    </aside>
+
+</div>

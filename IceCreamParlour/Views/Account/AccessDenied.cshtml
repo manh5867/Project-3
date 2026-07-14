@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+@await Html.PartialAsync("_PageBanner", ("Access Denied", "You don't have permission to view this page."))
+
+<div class="narrow-page">
+    <div class="form-card" style="text-align:center;">
+        <p style="color:var(--text-muted); margin-bottom:20px;">This area is restricted to administrators only.</p>
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@{
+    Layout = "_Layout";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    Func<string, string> adminNavClass = (action) =>
+        string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+
+@if (TempData["AdminMessage"] != null)
+{
+    <div class="alert-page"><div class="admin-message">@TempData["AdminMessage"]</div></div>
+}
+
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <h3>Admin Panel</h3>
+        <nav class="admin-nav">
+            <a href="/Admin" class="@adminNavClass("Index")">📊 Dashboard</a>
+            <a href="/Admin/Users" class="@adminNavClass("Users")">👥 Users</a>
+            <a href="/Admin/Recipes" class="@adminNavClass("Recipes")">🍨 Recipe Submissions</a>
+            <a href="/Admin/Messages" class="@adminNavClass("Messages")">📞 Contact Messages</a>
+            <a href="/Admin/Feedback" class="@adminNavClass("Feedback")">💬 Feedback</a>
+            <a href="/Admin/Orders" class="@adminNavClass("Orders")">🛒 Book Orders</a>
+            <a href="/Admin/Faq" class="@adminNavClass("Faq")">❓ FAQ</a>
+        </nav>
+    </aside>
+
+    <div class="admin-content">
+        @RenderBody()
+    </div>
+</div>

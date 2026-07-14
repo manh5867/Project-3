@@ -1,0 +1,63 @@
+@model ContactViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+@await Html.PartialAsync("_PageBanner", ("Contact Us", "Questions, feedback, or a sweet idea? We'd love to hear from you."))
+
+<div class="wide-page">
+    <div class="contact-grid">
+        <div class="form-card">
+            @if (ViewBag.Success == true)
+            {
+                <div class="alert-success">Thanks for reaching out! We'll get back to you within 24 hours.</div>
+            }
+
+            <form asp-controller="Contact" asp-action="Index" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="FullName">Full name</label>
+                        <input asp-for="FullName" class="form-input" placeholder="Your name" />
+                        <span asp-validation-for="FullName" class="field-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Email">Email address</label>
+                        <input asp-for="Email" class="form-input" placeholder="you@example.com" />
+                        <span asp-validation-for="Email" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Subject">Subject</label>
+                    <input asp-for="Subject" class="form-input" placeholder="What's this about?" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Message">Message</label>
+                    <textarea asp-for="Message" class="form-input form-textarea" placeholder="Tell us more..."></textarea>
+                    <span asp-validation-for="Message" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+        </div>
+
+        <div class="side-card">
+            <h3>Get in Touch</h3>
+            <ul class="contact-list">
+                <li>📍 123, Sweet Street, Icecity: 567890</li>
+                <li>📞 +1 234 567 890</li>
+                <li>✉️ info@icecreamparlour.com</li>
+                <li>🕐 Customer Care available 24/7</li>
+            </ul>
+            <div class="social-row">
+                <a href="#" class="social-btn fb">f</a>
+                <a href="#" class="social-btn ig">◎</a>
+                <a href="#" class="social-btn tw">𝕏</a>
+                <a href="#" class="social-btn yt">▶</a>
+            </div>
+        </div>
+    </div>
+</div>

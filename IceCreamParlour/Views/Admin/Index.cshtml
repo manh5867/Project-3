@@ -1,0 +1,101 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Overview of your Ice-Cream Parlour site.</p>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-value">@Model.TotalUsers</div>
+        <div class="stat-label">Registered users (@Model.TotalAdmins admin@(Model.TotalAdmins == 1 ? "" : "s"))</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">@Model.PendingRecipes</div>
+        <div class="stat-label">Recipes awaiting review (@Model.ApprovedRecipes approved)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">@Model.UnreadMessages</div>
+        <div class="stat-label">Unread contact messages</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">@Model.TotalOrders</div>
+        <div class="stat-label">Book orders (@Model.TotalFeedback feedback entries)</div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <h2>Recent Book Orders</h2>
+    <div class="table-scroll">
+        @if (Model.RecentOrders.Count == 0)
+        {
+            <p class="empty-state">No orders yet.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>Book</th><th>Qty</th><th>Customer</th><th>Status</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@order.BookTitle</td>
+                            <td>@order.Quantity</td>
+                            <td>@(order.CustomerName ?? "Guest")</td>
+                            <td><span class="badge badge-pink">@order.Status</span></td>
+                            <td class="muted">@order.CreatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <p style="margin-top:14px;"><a href="/Admin/Orders" class="link-accent">View all orders →</a></p>
+</div>
+
+<div class="admin-card">
+    <h2>Recent Contact Messages</h2>
+    <div class="table-scroll">
+        @if (Model.RecentMessages.Count == 0)
+        {
+            <p class="empty-state">No messages yet.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>From</th><th>Subject</th><th>Status</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var msg in Model.RecentMessages)
+                    {
+                        <tr>
+                            <td>@msg.FullName<br /><span class="muted">@msg.Email</span></td>
+                            <td>@msg.Subject</td>
+                            <td>
+                                @if (msg.IsRead)
+                                {
+                                    <span class="badge badge-gray">Read</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-yellow">Unread</span>
+                                }
+                            </td>
+                            <td class="muted">@msg.CreatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <p style="margin-top:14px;"><a href="/Admin/Messages" class="link-accent">View all messages →</a></p>
+</div>

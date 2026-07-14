@@ -1,0 +1,86 @@
+@model List<SubmittedRecipe>
+@{
+    ViewData["Title"] = "Recipe Submissions";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Recipe Submissions</h1>
+        <p>Review recipes submitted through "Adding Recipe". Approved recipes appear on the Free Recipe page.</p>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="table-scroll">
+        @if (Model.Count == 0)
+        {
+            <p class="empty-state">No recipes submitted yet.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>Title</th><th>Category</th><th>Prep</th><th>Submitted by</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@r.Title</strong>
+                                <div class="muted" style="margin-top:4px; max-width:280px;">@r.Ingredients</div>
+                            </td>
+                            <td>@r.Category</td>
+                            <td>@r.PrepTimeMinutes min</td>
+                            <td>
+                                @(string.IsNullOrWhiteSpace(r.SubmittedByName) ? "Guest" : r.SubmittedByName)
+                                @if (!string.IsNullOrWhiteSpace(r.SubmittedByEmail))
+                                {
+                                    <br /><span class="muted">@r.SubmittedByEmail</span>
+                                }
+                            </td>
+                            <td>
+                                @if (r.Status == "Approved")
+                                {
+                                    <span class="badge badge-green">Approved</span>
+                                }
+                                else if (r.Status == "Rejected")
+                                {
+                                    <span class="badge badge-red">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-yellow">Pending</span>
+                                }
+                            </td>
+                            <td class="muted">@r.CreatedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+                            <td>
+                                <div class="action-row">
+                                    @if (r.Status != "Approved")
+                                    {
+                                        <form asp-action="SetRecipeStatus" asp-route-id="@r.Id" asp-route-status="Approved" method="post" class="inline-form">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline btn-xs">Approve</button>
+                                        </form>
+                                    }
+                                    @if (r.Status != "Rejected")
+                                    {
+                                        <form asp-action="SetRecipeStatus" asp-route-id="@r.Id" asp-route-status="Rejected" method="post" class="inline-form">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline btn-xs">Reject</button>
+                                        </form>
+                                    }
+                                    <form asp-action="DeleteRecipe" asp-route-id="@r.Id" method="post" class="inline-form" onsubmit="return confirm('Delete this submission?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

@@ -1,0 +1,26 @@
+@model List<FreeRecipe>
+@{
+    ViewData["Title"] = "Free Recipe";
+}
+
+@await Html.PartialAsync("_PageBanner", ("Free Recipes", "Six delicious recipes, open to everyone — no membership required."))
+
+<div class="wide-page">
+    <div class="recipes-grid">
+        @foreach (var recipe in Model)
+        {
+            <div class="recipe-card">
+                <div class="recipe-cover @recipe.ColorClass"></div>
+                <div class="recipe-body">
+                    <h4>@recipe.Title</h4>
+                    <p>@recipe.Description</p>
+                    <div class="recipe-meta">
+                        <span>⏱ @recipe.PrepTime</span>
+                        <span>📊 @recipe.Difficulty</span>
+                    </div>
+                    <a href="#" class="btn btn-primary btn-sm">Read Recipe</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
